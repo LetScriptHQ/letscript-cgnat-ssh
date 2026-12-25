@@ -1,0 +1,40 @@
+#!/bin/sh
+# Foreground launcher. Leaves SSH configuration unchanged.
+set -eu
+fail() { printf '%s\n' "$*" >&2; exit 2; }
+usage() {
+    echo 'Usage: letscript [--start] ssh ACCOUNT NAME [LOCAL_PORT [KEY_FILE]]'
+    echo 'Preview by default. --start opens a foreground SSH connection.'
+}
+case ${1-} in
+    -h|--help) usage; exit 0 ;;
+    --start) start=yes; shift ;;
+    *) start=no ;;
+esac
+[ "$#" -ge 3 ] && [ "$#" -le 5 ] || { usage >&2; exit 2; }
+[ "$1" = ssh ] || { usage >&2; exit 2; }
+account=$2 name=$3
+export LC_ALL=C
+case $account in ''|[!a-z]*|*[!a-z0-9-]*|*--*|*-) fail 'Use your public account ID. It must start with a lowercase letter.' ;; esac
+[ "${#account}" -ge 3 ] && [ "${#account}" -le 20 ] || fail 'Use an account ID of 3–20 characters.'
+case $name in ''|-*|*-|*--*|*[!a-z0-9-]*) fail 'Invalid tunnel name.' ;; esac
+[ "${#name}" -le 31 ] || fail 'Use a name of at most 31 characters.'
+relay=$account.con.let-script.com
+endpoint=$name.$relay; remote=22; port=${4-22}
+case $port in ''|0*|*[!0-9]*) fail 'Use a local port from 1 to 65535.' ;; esac
+[ "${#port}" -le 5 ] && [ "$port" -le 65535 ] || fail 'Use a local port from 1 to 65535.'
+key=${5-"$HOME/.ssh/letscript_ed25519"}
+case $key in /*) ;; *) fail 'Use an absolute key path.' ;; esac
+case $key in *[!a-zA-Z0-9_./\ -]*) fail 'Unsupported character in key path.' ;; esac
+printf 'Forward %s:%s to localhost:%s through %s on port 443.\n' "$endpoint" "$remote" "$port" "$relay"
+echo 'If your Client key uses a custom filename, copy the connect command from your Dashboard instead.'
+printf 'Once ready, on your laptop: ssh -J tunnel@%s:443 YOUR_USER@%s\n' "$relay" "$endpoint"
+[ "$start" = yes ] || { echo 'Preview only. Add --start before the mode to connect.'; exit 0; }
+[ -f "$key" ] && [ -r "$key" ] || fail 'Cannot read the Server key. Check your key path.'
+command -v ssh >/dev/null || fail 'Install OpenSSH first.'
+command -v nc >/dev/null || fail 'Install netcat to check the local port.'
+nc -z -w 3 localhost "$port" >/dev/null 2>&1 || fail 'Local port unavailable. Check your service and port.'
+echo 'Verify the relay fingerprint. Wait for Tunnel ready. Press Ctrl+C to stop.'
+echo 'If SSH reports "remote port forwarding failed", check the Dashboard for a tunnel with that name or check your plan limit.'
+exec ssh -p 443 -i "$key" -o IdentitiesOnly=yes -o ServerAliveInterval=30 -o ExitOnForwardFailure=yes \
+    -R "$endpoint:$remote:localhost:$port" "tunnel@$relay"
