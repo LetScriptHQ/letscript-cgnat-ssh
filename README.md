@@ -5,7 +5,7 @@ Open a single reverse tunnel from a machine you control. The host needs outbound
 ## Before you connect
 
 1. Read the script and run `./test.sh` to check its behavior with fake SSH and netcat. No account is needed for the tests.
-2. [Create an account](https://admin.let-script.com/login?signup=1) and register the public part of a [Server key](https://www.let-script.com/docs/#dedicated-key). The matching private key stays on your computer. The default file is `~/.ssh/letscript_ed25519`.
+2. [Create an account](https://admin.let-script.com/login?signup=1&ref=gh-companion) and register the public part of a [Server key](https://www.let-script.com/docs/#dedicated-key). The matching private key stays on your computer. The default file is `~/.ssh/letscript_ed25519`.
 3. Check the [relay fingerprint](https://www.let-script.com/trust/) before trusting a new host key. Replace `acme` with the account ID assigned at signup (shown on your dashboard) and `office` with your tunnel name. The public ID starts with a lowercase letter.
 
 ## SSH into a machine behind CGNAT
