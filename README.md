@@ -6,7 +6,7 @@ Open a single reverse tunnel from a machine you control. The host needs outbound
 
 1. Read the script and run `./test.sh` to check its behavior with fake SSH and netcat. No account is needed for the tests.
 2. [Create an account](https://admin.let-script.com/login?signup=1) and register the public part of a [Server key](https://www.let-script.com/docs/#dedicated-key). The matching private key stays on your computer. The default file is `~/.ssh/letscript_ed25519`.
-3. Check the [relay fingerprint](https://www.let-script.com/trust/) before trusting a new host key. Replace `acme` with the public account ID you claimed in the portal and `office` with your tunnel name. The public ID starts with a lowercase letter.
+3. Check the [relay fingerprint](https://www.let-script.com/trust/) before trusting a new host key. Replace `acme` with the account ID assigned at signup (shown on your dashboard) and `office` with your tunnel name. The public ID starts with a lowercase letter.
 
 ## SSH into a machine behind CGNAT
 
@@ -22,7 +22,7 @@ Preview the route on the host. Preview mode never opens a connection.
 ./letscript --start ssh acme office 22 "$HOME/.ssh/letscript_ed25519"
 ```
 
-After Tunnel ready, use the displayed jump command on your laptop. If your Client key uses a custom filename such as `~/.ssh/letscript_client_ed25519`, copy the connect command from your Dashboard instead. Replace YOUR_USER with the login on the destination. The laptop must offer a registered Client key to the relay and satisfy the destination’s usual SSH login. Check both host identities. See the [Pi guide](https://www.let-script.com/docs/guides/raspberry-pi-cgnat/).
+On your laptop, open [Keys → Set up this computer](https://admin.let-script.com/keys?setup=client). Run the setup command and register the public key it prints. After Tunnel ready, use the displayed jump command on your laptop. If you manage a separate Client key manually, use the connect command from your Dashboard. Replace YOUR_USER with the login on the destination. The laptop must offer a registered Client key to the relay and satisfy the destination’s usual SSH login. Check both host identities. See the [Pi guide](https://www.let-script.com/docs/guides/raspberry-pi-cgnat/).
 
 ## Stop and remove
 
