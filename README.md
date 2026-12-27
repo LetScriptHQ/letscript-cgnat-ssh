@@ -35,3 +35,12 @@ Free includes one SSH tunnel. Sessions last 30 minutes. See [current limits](htt
 For Orca, use [Share → Orca](https://admin.let-script.com/share?kind=orca) in the portal. It gives you the command and the new invite together. Keep both invites private.
 
 This project is not affiliated with Orca or stablyai.
+
+## Guides
+
+- [Raspberry Pi behind CGNAT](https://www.let-script.com/docs/guides/raspberry-pi-cgnat/?ref=gh-companion)
+- [Proxmox behind CGNAT](https://www.let-script.com/docs/guides/proxmox-cgnat/?ref=gh-companion)
+- [Starlink and 5G CGNAT](https://www.let-script.com/docs/guides/starlink-5g-cgnat-ssh/?ref=gh-companion)
+- [VS Code Remote SSH behind CGNAT](https://www.let-script.com/docs/guides/vscode-remote-ssh-cgnat/?ref=gh-companion)
+- [Reconnect a reverse SSH tunnel](https://www.let-script.com/docs/guides/reverse-ssh-reconnect/?ref=gh-companion)
+- [Error codes](https://www.let-script.com/docs/errors/?ref=gh-companion)
